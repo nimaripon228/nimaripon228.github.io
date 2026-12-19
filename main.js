@@ -115,27 +115,62 @@ function addPhotos(photos) {
     const img = document.createElement('img');
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.width = 2200;
+    img.width = photos[i].width ?? 2200;
     img.height = photos[i].height ?? 1237;
     img.alt = alt;
     if (!image.startsWith('data:')) {
-      img.sizes = (i === 0 || i === photos.length - 1) ?
+      img.sizes = (i === 0 || i === photos.length - 1 || (photos.length % 2 && i === photos.length - 5)) ?
         'min(92vw, 1664px)' : '(max-width: 46rem) 90vw, min(46vw, 832px)';
-      img.srcset = image.replace('.jpg', '-sm.jpg') + ' 960w, ' + image + ' 2200w';
+      img.srcset = image.replace('.jpg', '-sm.jpg') + ' 960w, ' + image + ' ' + img.width + 'w';
     }
     img.src = image;
     button.append(img);
     button.addEventListener('click', () => {
-      zoomImage.alt = alt;
-      zoomImage.src = image;
+      album = photos;
+      showPhoto(i);
       zoom.showModal();
     });
     group.append(button);
   });
   gallery.append(group);
 }
-zoom.addEventListener('click', () => zoom.close());
-zoom.addEventListener('close', () => zoomImage.removeAttribute('src'));
+let album = [], currentPhoto = 0, touchStart = null;
+const photoNav = one('.photo-nav', zoom);
+function showPhoto(index) {
+  currentPhoto = (index + album.length) % album.length;
+  const {image, alt} = album[currentPhoto];
+  zoomImage.alt = alt;
+  zoomImage.src = image;
+  photoNav.hidden = album.length < 2;
+  one('output', photoNav).textContent = (currentPhoto + 1) + ' / ' + album.length;
+}
+zoom.addEventListener('click', e => {
+  const arrow = e.target.closest('[data-step]');
+  if (arrow) showPhoto(currentPhoto + Number(arrow.dataset.step));
+  else if (!photoNav.contains(e.target)) zoom.close();
+});
+zoom.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault();
+  showPhoto(currentPhoto + (e.key === 'ArrowLeft' ? -1 : 1));
+});
+zoom.addEventListener('touchstart', e => {
+  touchStart = e.touches.length === 1 && (window.visualViewport?.scale ?? 1) === 1 ? e.touches[0] : null;
+}, {passive:true});
+zoom.addEventListener('touchcancel', () => { touchStart = null; });
+zoom.addEventListener('touchend', e => {
+  if (!touchStart) return;
+  const dx = e.changedTouches[0].clientX - touchStart.clientX;
+  const dy = e.changedTouches[0].clientY - touchStart.clientY;
+  touchStart = null;
+  if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  if (e.cancelable) e.preventDefault();
+  showPhoto(currentPhoto + (dx < 0 ? 1 : -1));
+}, {passive:false});
+zoom.addEventListener('close', () => {
+  touchStart = null;
+  zoomImage.removeAttribute('src');
+});
 
 function openProject(index) {
   const p = projects[index];

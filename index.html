@@ -9,9 +9,9 @@
   <link rel="preload" href="geist-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="style.css?v=8">
-  <script defer src="works.js?v=7"></script>
-  <script defer src="main.js?v=8"></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script defer src="works.js?v=9"></script>
+  <script defer src="main.js?v=9"></script>
 </head>
 <body id="top">
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -115,7 +115,12 @@
     </article>
   </dialog>
   <dialog id="photo-view" aria-label="Изображение крупным планом">
-    <button type="button" aria-label="Закрыть изображение" autofocus><img alt=""><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    <button type="button" aria-label="Закрыть изображение" autofocus><img alt="" draggable="false"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    <div class="photo-nav">
+      <button type="button" aria-label="Предыдущее фото" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <output aria-live="polite"></output>
+      <button type="button" aria-label="Следующее фото" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </dialog>
 </body>
 </html>

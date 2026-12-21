@@ -38,7 +38,9 @@ document.addEventListener('keydown', e => {
     toggle.focus();
   }
 });
+const header = one('.site-header');
 function highlight() {
+  header.classList.toggle('scrolled', scrollY > 24);
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
   const casesInView = one('#cases').getBoundingClientRect().top >= one('.bar').offsetHeight - 2;
   const last = location.hash === '#cases' && casesInView ? sections.length - 2 : sections.length - 1;

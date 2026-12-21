@@ -107,9 +107,9 @@ function addVideo({src, width, height}, title) {
   player.append(frame, direct);
   gallery.append(player);
 }
-function addPhotos(photos) {
+function addPhotos(photos, paired = false) {
   const group = document.createElement('div');
-  group.className = 'case-photos';
+  group.className = paired ? 'case-photos paired' : 'case-photos';
   photos.forEach(({image, alt}, i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -121,8 +121,8 @@ function addPhotos(photos) {
     img.width = photos[i].width ?? 2200;
     img.height = photos[i].height ?? 1237;
     img.alt = alt;
-    if (!image.startsWith('data:')) {
-      img.sizes = (i === 0 || i === photos.length - 1 || (photos.length % 2 && i === photos.length - 5)) ?
+    if (image.endsWith('.jpg')) {
+      img.sizes = (i === 0 || (!paired && (i === photos.length - 1 || (photos.length % 2 && i === photos.length - 5)))) ?
         'min(92vw, 1664px)' : '(max-width: 46rem) 90vw, min(46vw, 832px)';
       img.srcset = image.replace('.jpg', '-sm.jpg') + ' 960w, ' + image + ' ' + img.width + 'w';
     }
@@ -181,7 +181,7 @@ function openProject(index) {
   current = index;
   clearMedia();
   one('.case-count').textContent = caseNumber(index+1) + ' / ' + caseNumber(projects.length);
-  one('.case-mini').textContent = p.name;
+  one('.case-mini').textContent = p.shortName || p.name;
   one('#case-name').textContent = p.title;
   const summary = one('.case-summary');
   summary.classList.toggle('bold', Boolean(p.bold));
@@ -198,7 +198,7 @@ function openProject(index) {
     return paragraph;
   }));
   if (p.video) addVideo(p.video, p.title);
-  if (p.photos) addPhotos(p.photos);
+  if (p.photos) addPhotos(p.photos, p.paired);
   one('.behance').href = p.url;
   if (!view.open) view.showModal();
   view.scrollTop = 0;

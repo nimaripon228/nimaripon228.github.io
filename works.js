@@ -82,5 +82,36 @@ const projects = [
       { image: 'impuls-5.jpg', alt: 'Папка в руках с новой фирменной графикой' },
       { image: 'impuls-6.jpg', alt: 'Три плаката серии с графикой на основе радиоволн' }
     ]
+  },
+  {
+    name: 'Короткие ролики как инструмент маркетинга XX–XXI вв.',
+    shortName: 'Короткие ролики',
+    cover: 'cover-research.jpg',
+    type: 'Визуальное исследование',
+    title: 'Короткие ролики как инструмент маркетинга XX–XXI вв.',
+    url: 'https://www.behance.net/gallery/260285521/korotkie-roliki-kak-instrument-marketinga-XXXXI-vv',
+    description: [
+      'В визуальном исследовании я *сравниваю телевизионную рекламу 90-х и 2000-х годов с рекламой в reels сегодня.* Рассмотрим основные составляющие коротких видеороликов: юмор, драматургию, личный бренд, композицию кадра и ритм, музыкальное сопровождение. В каждой главе будем знакомиться с фишками, которые используют как опытные режиссёры, так и обычные пользователи социальных сетей.'
+    ],
+    paired: true,
+    photos: [
+      { image: 'research-1.jpg', alt: 'Красная обложка книги крупным планом' },
+      { image: 'research-2.jpg', alt: 'Глава о юморе в рекламе, сцена у кассы' },
+      { image: 'research-3.jpg', alt: 'Разворот о композиции кадра и темпоритме' },
+      { image: 'research-4.jpg', alt: 'Личный бренд в ролике с производства' },
+      { image: 'research-5.jpg', alt: 'Маскоты «Чижика» и Duolingo' },
+      { image: 'research-6.jpg', alt: 'Кадры рекламы банка «Империал»' },
+      { image: 'research-7.jpg', alt: 'Коллаж из кадров рекламы Milky Way' },
+      { image: 'research-8.jpg', alt: 'Подпись к ролику «Подписных изданий»' },
+      { image: 'research-9.jpg', alt: 'Сравнение рекламных роликов Herschi Cola и «Тантум Верде»' },
+      { image: 'research-10.jpg', alt: 'Фрагмент исследования о темпе монтажа в Reels и TikTok' },
+      { image: 'research-11.jpg', alt: 'QR-код и подпись к кадрам из Reels аккаунта @vaga_adrenalin' },
+      { image: 'research-12.jpg', alt: 'Анализ слогана и ритма рекламы Snickers' },
+      { image: 'research-13.jpg', alt: 'Разворот со статистикой просмотров Reels' },
+      { image: 'research-14.gif', width: 2996, height: 1684, alt: 'Оглавление и смена разворотов исследования' },
+      { image: 'research-15.gif', width: 3500, height: 1967, alt: 'Музыка в рекламе Coca-Cola' },
+      { image: 'research-16.gif', width: 3500, height: 1967, alt: 'Персонажи и вирусные тренды в коротких видео' },
+      { image: 'research-17.gif', width: 3500, height: 1967, alt: 'Авторские ролики и их статистика' }
+    ]
   }
 ];

@@ -69,7 +69,8 @@ projects.forEach((p,index) => {
   row.className = 'project';
   row.setAttribute('aria-haspopup','dialog');
   row.setAttribute('aria-controls','case-view');
-  row.innerHTML = '<span class="project-number"></span><b></b><span class="type"></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg>';
+  row.innerHTML = '<img class="project-cover" alt="" width="1600" height="1152" loading="lazy" decoding="async"><span class="project-number"></span><b></b><span class="type"></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg>';
+  one('.project-cover',row).src = p.cover;
   one('.project-number',row).textContent = caseNumber(index + 1);
   one('b',row).textContent = p.name;
   one('.type',row).textContent = p.type;

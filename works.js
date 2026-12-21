@@ -1,6 +1,7 @@
 const projects = [
   {
     name: 'MONREV',
+    cover: 'cover-monreve.jpg',
     type: 'AI-кампейн для бренда одежды',
     title: 'AI-кампейн для бренда одежды MONREV',
     url: 'https://www.behance.net/gallery/256570961/AI-kampejn-dlja-odezhdy-MNRV',
@@ -12,6 +13,7 @@ const projects = [
   },
   {
     name: 'REDKEDS',
+    cover: 'cover-redkeds.jpg',
     type: 'AI-клип — дисс на дизайн-агентство',
     title: 'AI-КЛИП: дисс на дизайн-агентство REDKEDS',
     url: 'https://www.behance.net/gallery/248872639/AI-klip-diss-na-agentstvo-REDKEDS',
@@ -22,6 +24,7 @@ const projects = [
   },
   {
     name: 'Эльда',
+    cover: 'cover-elda.jpg',
     type: 'Брендинг для магазина подарков из Петербурга',
     title: 'Брендинг для магазина подарков из Петербурга «Эльда»',
     url: 'https://www.behance.net/gallery/211423093/brending-dlja-magazina-podarkov-iz-peterburga-elda',
@@ -45,6 +48,7 @@ const projects = [
   },
   {
     name: 'Русский музей',
+    cover: 'cover-museum.jpg',
     type: 'Интерактивная книга к 130-летию музея',
     title: 'Интерактивная книга к 130-летию «Русского музея»',
     url: 'https://www.behance.net/gallery/254106113/interaktivnaja-kniga-dlja-russkogo-muzeja',
@@ -62,6 +66,7 @@ const projects = [
   },
   {
     name: 'Импульс Севера',
+    cover: 'cover-impuls.jpg',
     type: 'Ребрендинг телеканала',
     title: 'Ребрендинг телеканала «Импульс Севера»',
     url: 'https://www.behance.net/gallery/254034355/rebrending-telekanala-impuls-severa',

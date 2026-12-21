@@ -68,13 +68,13 @@ h3 {color:var(--ink)}
 .numbers dt{font-size:clamp(3.1rem,5.1vw,6rem);font-weight:480;line-height:1;letter-spacing:-.075em;margin-left:-.04em}
 .numbers dd{font-size:clamp(.93rem,1.17vw,1.25rem);max-width:11em;letter-spacing:-.025em;color:var(--ink);margin-top:.85rem;line-height:1.32}
 .case-bar .wrap,.case-bottom,footer {justify-content:space-between}
-.projects{margin-top:clamp(2.4rem,4vw,5.25rem)}
-.project{border-top:1px solid var(--rule);display:grid;grid-template-columns:8% 49% 1fr auto;align-items:center;text-align:left;width:100%;padding-block:clamp(1.4rem,2.2vw,2.6rem)}
-.project:last-child{border-bottom:1px solid var(--rule)}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(2.6rem,5vw,6rem) clamp(1.2rem,2.4vw,3rem);margin-top:clamp(2.4rem,4vw,5.25rem)}
+.project{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;text-align:left;width:100%;column-gap:clamp(.65rem,1.2vw,1.4rem);row-gap:.5rem}
+.project-cover{grid-column:1/-1;width:100%;height:auto;display:block;margin-bottom:clamp(.55rem,1vw,1rem)}
 .project-number,.case-count{font-variant-numeric:tabular-nums;font-size:clamp(.875rem,1.06vw,1.0625rem);letter-spacing:-.025em}
-.project b{font-size:clamp(2.2rem,4.15vw,4.9rem);line-height:1.06;font-weight:515;letter-spacing:-.056em;word-spacing:.04em;transition:transform .3s}
-.project .type{font-size:var(--body);line-height:1.32;letter-spacing:-.025em;color:var(--ink);padding-right:1rem;text-wrap:balance}
-.project .icon{width:clamp(1.75rem,2.65vw,3rem);height:clamp(1.75rem,2.65vw,3rem);stroke-width:1.25;transition:transform .3s}
+.project b{font-size:clamp(1.55rem,3vw,3.8rem);line-height:1.06;font-weight:515;letter-spacing:-.056em;word-spacing:.04em;transition:transform .3s}
+.project .type{grid-area:3/2/4/-1;font-size:var(--body);line-height:1.32;letter-spacing:-.025em;color:var(--ink);padding-right:1rem;text-wrap:balance}
+.project .icon{grid-area:2/3;width:clamp(1.75rem,2.65vw,3rem);height:clamp(1.75rem,2.65vw,3rem);stroke-width:1.25;transition:transform .3s}
 #contact{min-height:min(48svh,32rem);display:flex;flex-direction:column}
 .contact-body{flex:1;display:flex;align-items:center;justify-content:space-between;margin-block:var(--space) 1rem}
 .contact-body p{font-size:clamp(3.85rem,7.95vw,9.25rem);font-weight:470;line-height:1.13;letter-spacing:-.075em;margin-left:-.04em}
@@ -148,7 +148,6 @@ dialog::backdrop{background:#0003}
   .actions{gap:.6rem}
   .actions .pill{padding-inline:1.05em;gap:.55em;font-size:.9rem;min-height:3rem}
   .pitch {max-width:94%}
-  .project{grid-template-columns:7% 47% 1fr auto}
   .contact-body{flex-direction:column;align-items:start;gap:2rem}
 }
 @media(max-width:46rem){
@@ -173,12 +172,11 @@ dialog::backdrop{background:#0003}
   .numbers dl{grid-template-columns:repeat(2,1fr);row-gap:1.75rem;column-gap:1.2rem;padding-top:1.5rem}
   .numbers dt{font-size:clamp(2.8rem,12.25vw,3.8rem)}
   .numbers dd{margin-top:.45rem;font-size:.92rem}
-  .projects{margin-top:1.85rem}
-  .project{grid-template-columns:11% 1fr auto;row-gap:.5rem;padding-block:1.35rem}
-  .project-number{grid-area:1/1;font-size:.835rem}
+  .projects{grid-template-columns:1fr;margin-top:1.85rem}
+  .project-number{font-size:.835rem}
   .project b{align-self:end;font-size:clamp(1.55rem,7.15vw,2.5rem)}
-  .project .type{grid-area:2/2;align-self:start;font-size:.93rem;text-wrap:pretty;padding-right:0}
-  .project .icon{grid-area:1/3;width:1.55rem;height:1.55rem}
+  .project .type{align-self:start;font-size:.93rem;text-wrap:pretty;padding-right:0}
+  .project .icon{width:1.55rem;height:1.55rem}
   .contact-body{justify-content:center;gap:1.65rem;margin-block:2.4rem .3rem}
   .contact-body p{font-size:10.7vw}
   .case-bar .pill{padding:.75em 1em}
